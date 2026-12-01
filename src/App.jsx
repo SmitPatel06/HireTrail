@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import JobCard from "./components/JobCard";
 import AddJobForm from "./components/AddJobForm";
 
@@ -12,12 +12,49 @@ const initialJobs = [
 ];
 
 function App() {
-  const[jobs, setJobs] = useState(initialJobs);
+  const [jobs, setJobs] = useState(() => {
+    const saved = localStorage.getItem("hiretrail-jobs");
+    return saved ? JSON.parse(saved) : initialJobs;
+  });
+   
 
-  const[hideRejected, setHideRejected] = useState(false);
+  const[hideRejected, setHideRejected] = useState(() => {
+    const hidden = localStorage.getItem("hiretrail-hide-rejected");
+    return hidden ? JSON.parse(hidden) : false;
+  });
+
+  // const [sortedOrder, setSortedOrder] = useState("newest");
+  
+  const [sortedOrder, setSortedOrder] = useState(() => {
+    const sorted = localStorage.getItem("hiretrail-sorted");
+    return sorted ? JSON.parse(sorted) : "newest";
+  });
+
+  useEffect(() => {
+    localStorage.setItem("hiretrail-jobs", JSON.stringify(jobs));
+  }, [jobs]);
+
+  useEffect(() => {
+    localStorage.setItem("hiretrail-hide-rejected", JSON.stringify(hideRejected));
+  }, [hideRejected]);
+
+  useEffect(() => {
+    localStorage.setItem("hiretrail-sorted", JSON.stringify(sortedOrder));
+  }, [sortedOrder]);
+
+  
   const visibleJobs = hideRejected ? jobs.filter((job) => job.status !== "rejected") : jobs;
 
+  const sortedJobs = [...visibleJobs].sort((a,b) => 
+    sortedOrder === "newest" 
+      ? (b.dateApplied || "").localeCompare(a.dateApplied || "")
+      : (a.dateApplied || "").localeCompare(b.dateApplied || "") 
+  );
+
+
   const statuses = ["applied", "interview", "offer", "rejected"];
+
+ 
 
   // deleting the job
   const deleteJob = (id) => {
@@ -60,12 +97,18 @@ function App() {
         <input type="checkbox" checked={hideRejected} onChange={(e) => setHideRejected(e.target.checked)} 
         />
         Hide Rejected
+        
+        <select value={sortedOrder} onChange={(e) => setSortedOrder(e.target.value)}>
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+      </select>
       </label>
+      
 
 
 
       {
-        visibleJobs.map((job) => (
+        sortedJobs.map((job) => (
           <JobCard
             key={job.id}
             job = {job}

@@ -123,7 +123,7 @@ label {
 }
 
 .job-link {
-  display: inline-block;
+  display: block;
   margin-bottom: 8px;
   color: #2563eb;
   text-decoration: none;

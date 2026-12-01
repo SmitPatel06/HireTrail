@@ -47,6 +47,7 @@ function AddJobForm({onAdd}){
                 <option value="rejected">Rejected</option>
             </select>
 
+
             <button type="submit">Add Job</button>
 
         </form>  
