@@ -6,6 +6,9 @@ function JobCard({job, onDelete, onStatusChange}){
             <p>{job.role}</p>
             <p> 📍 {job.location}</p>
             <p>Applied on: {job.dateApplied}</p>
+            {job.jobLink && (
+                <a href={job.jobLink} target="_blank" rel="noopener noreferrer" className="job-link">View Posting ↗️</a>
+            )}
             <span className={`badge ${job.status}`}>{job.status}</span>
 
             <div className="card-actions">

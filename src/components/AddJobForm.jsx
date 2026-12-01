@@ -6,6 +6,7 @@ const emptyForm = {
     location: "",
     dateApplied: "",
     status: "applied",
+    jobLink: "",
 };
 
 function AddJobForm({onAdd}){
@@ -37,6 +38,7 @@ function AddJobForm({onAdd}){
             <input name="role" placeholder="Role" value={formData.role} onChange={handleChange} />
             <input name="location" placeholder="Location" value={formData.location} onChange={handleChange} />
             <input name="dateApplied" type="date" value={formData.dateApplied} onChange={handleChange} />
+            <input name="jobLink" type="url" placeholder="Add Job Link" value={formData.jobLink} onChange={handleChange} />
 
             <select name="status" value={formData.status} onChange={handleChange}>
                 <option value="applied">Applied</option>
