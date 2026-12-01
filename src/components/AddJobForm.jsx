@@ -1,0 +1,54 @@
+import { useState } from "react";
+
+const emptyForm = {
+    company: "",
+    role: "",
+    location: "",
+    dateApplied: "",
+    status: "applied",
+};
+
+function AddJobForm({onAdd}){
+    const [formData, setFormData] = useState(emptyForm);
+
+    const handleChange = (e) => {
+        const {name, value} = e.target;
+        setFormData({...formData, [name]: value});
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+
+        if (!formData.company || !formData.role){
+            alert("Company and role are required!");
+            return;
+        }
+
+        onAdd(formData);
+        setFormData(emptyForm);
+    };
+
+
+    return(
+        <form className="add-form" onSubmit={handleSubmit}>
+            <h3>➕ Add Application</h3>
+
+            <input name="company" placeholder="Company" value={formData.company} onChange={handleChange}/>
+            <input name="role" placeholder="Role" value={formData.role} onChange={handleChange} />
+            <input name="location" placeholder="Location" value={formData.location} onChange={handleChange} />
+            <input name="dateApplied" type="date" value={formData.dateApplied} onChange={handleChange} />
+
+            <select name="status" value={formData.status} onChange={handleChange}>
+                <option value="applied">Applied</option>
+                <option value="interview">Interview</option>
+                <option value="offer">Offer</option>
+                <option value="rejected">Rejected</option>
+            </select>
+
+            <button type="submit">Add Job</button>
+
+        </form>  
+    );
+}
+
+export default AddJobForm;

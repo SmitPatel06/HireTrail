@@ -1,6 +1,6 @@
 import { useState } from "react";
 import JobCard from "./components/JobCard";
-import { use } from "react";
+import AddJobForm from "./components/AddJobForm";
 
 const initialJobs = [
   { id: 1, company: "Shopify", role: "Frontend Dev", status: "applied", location: "Toronto, ON", dateApplied:"2026-11-25" },
@@ -22,7 +22,12 @@ function App() {
   // deleting the job
   const deleteJob = (id) => {
     setJobs(jobs.filter((job) => job.id !== id));
-  }
+  };
+
+  const addJob = (formData) => {
+    const newJob = {...formData, id: Date.now()};
+    setJobs([newJob, ...jobs]);
+  };
 
   // changing status
   const updateStatus = (id, newStatus) => {
@@ -32,6 +37,7 @@ function App() {
       )
     );
   };
+
 
 
   return (
@@ -48,11 +54,15 @@ function App() {
         ))}
       </div>
 
+      <AddJobForm onAdd={addJob} />
+
       <label>
         <input type="checkbox" checked={hideRejected} onChange={(e) => setHideRejected(e.target.checked)} 
         />
         Hide Rejected
       </label>
+
+
 
       {
         visibleJobs.map((job) => (
