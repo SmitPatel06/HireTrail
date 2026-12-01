@@ -1,0 +1,85 @@
+body {
+  font-family: system-ui, sans-serif;
+  background: #f5f6fa;
+  padding: 40px;
+}
+
+.job-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  max-width: 400px;
+}
+
+.job-card h2 {
+  margin: 0 0 4px;
+}
+
+.job-card span {
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.badge.applied{
+  background: #e0f2fe; 
+  color: #0369a1;
+}
+
+.badge.interview{
+  background: #fef3c7; 
+  color: #b45309;
+}
+
+.badge.rejected{
+  background: #fee2e2; 
+  color: #b91c1c;
+}
+
+.badge.offer{
+  background: #dcfce7; 
+  color: #15803d;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  text-transform: capitalize;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.card-actions select,
+.card-actions button {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  cursor: pointer;
+}
+
+.card-actions button {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: none;
+}
+
+.stats {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 16px;
+  cursor: pointer;
+}

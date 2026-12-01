@@ -1,0 +1,71 @@
+import { useState } from "react";
+import JobCard from "./components/JobCard";
+import { use } from "react";
+
+const initialJobs = [
+  { id: 1, company: "Shopify", role: "Frontend Dev", status: "applied", location: "Toronto, ON", dateApplied:"2026-11-25" },
+  { id: 2, company: "RBC", role: "Full Stack Dev", status: "interview", location: "Toronto, ON", dateApplied:"2026-11-30" },
+  { id: 3, company: "Wealthsimple", role: "React Dev", status: "rejected", location: "Vancouver, BC", dateApplied:"2026-11-11" },
+  { id: 4, company: "Amazon", role: "SWE", status: "applied", location: "Toronto, ON", dateApplied:"2026-11-20" },
+  { id: 5, company: "Deloitte", role: "Web Developer", status: "interview", location: "Vancouver, BC", dateApplied:"2026-11-21" },
+  { id: 6, company: "Google", role: "Data Scientist", status: "offer", location: "Toronto, ON", dateApplied:"2026-11-23" },
+];
+
+function App() {
+  const[jobs, setJobs] = useState(initialJobs);
+
+  const[hideRejected, setHideRejected] = useState(false);
+  const visibleJobs = hideRejected ? jobs.filter((job) => job.status !== "rejected") : jobs;
+
+  const statuses = ["applied", "interview", "offer", "rejected"];
+
+  // deleting the job
+  const deleteJob = (id) => {
+    setJobs(jobs.filter((job) => job.id !== id));
+  }
+
+  // changing status
+  const updateStatus = (id, newStatus) => {
+    setJobs(
+      jobs.map((job) => 
+        job.id === id ? {...job, status: newStatus} : job
+      )
+    );
+  };
+
+
+  return (
+    <div>
+      <h1>HireTrail 🚀</h1>
+      <p>Track every application. Land the job.</p>
+      <p>You have <strong>{jobs.length}</strong> applications.</p>
+
+      <div className="stats">
+        {statuses.map((status) => (
+          <span key={status} className={`badge ${status}`}>
+            {status} : {jobs.filter((job) => job.status === status).length}
+          </span>
+        ))}
+      </div>
+
+      <label>
+        <input type="checkbox" checked={hideRejected} onChange={(e) => setHideRejected(e.target.checked)} 
+        />
+        Hide Rejected
+      </label>
+
+      {
+        visibleJobs.map((job) => (
+          <JobCard
+            key={job.id}
+            job = {job}
+            onDelete = {deleteJob}
+            onStatusChange = {updateStatus}
+          />
+        ))}
+      
+    </div>
+  );
+}
+
+export default App;
