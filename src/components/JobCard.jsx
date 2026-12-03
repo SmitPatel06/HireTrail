@@ -1,9 +1,25 @@
 import { STATUSES } from "../constants";
+import { useDraggable } from "@dnd-kit/core";
 
 function JobCard({job, onDelete, onStatusChange}){
 
+    const {attributes, listeners, setNodeRef, transform, isDragging} = useDraggable({id: job.id});
+
+    const style = transform ? {
+        transform: `translate(${transform.x}px, ${transform.y}px) rotate(2deg)`,
+        zIndex: 1000,
+        position: "relative",
+    } : undefined;
+
     return (
-        <div className="job-card">
+        <div 
+            ref={setNodeRef}
+            style={style}
+            {...listeners}
+            {...attributes}
+            className={`job-card ${isDragging ? "dragging" : ""}`}
+        >
+
             <h3>{job.company}</h3>
             <p className="role">{job.role}</p>
             {job.location && <p className="meta"> 📍 {job.location}</p>}

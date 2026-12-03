@@ -191,3 +191,23 @@ body {
   color: #b91c1c;
   border: none;
 }
+
+.job-card {
+  cursor: grab;
+  transition: box-shadow 0.15s;
+}
+
+.job-card.dragging {
+  cursor: grabbing;
+  opacity: 0.9;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+}
+
+.column {
+  transition: background 0.15s, outline 0.15s;
+}
+
+.column-over {
+  background: #dbeafe;
+  outline: 2px dashed #2563eb;
+}

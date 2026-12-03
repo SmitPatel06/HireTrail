@@ -1,8 +1,11 @@
 import JobCard from "./JobCard";
+import { useDroppable } from "@dnd-kit/core";
 
 function KanbanColumn({status, jobs, onDelete, onStatusChange}){
+    const {setNodeRef, isOver} = useDroppable({id: status.key});
+    
     return(
-        <div className="column">
+        <div ref={setNodeRef} className={`column ${isOver ? "column-over" : ""}`}>
             <div className="column-header">
                 <span>{status.emoji} {status.label}</span>
                 <span className="count">{jobs.length}</span>
