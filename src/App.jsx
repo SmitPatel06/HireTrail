@@ -1,15 +1,11 @@
 import { useState, useEffect } from "react";
-import JobCard from "./components/JobCard";
+import initialJobs from "./Data/initialJobs";
 import AddJobForm from "./components/AddJobForm";
+import { STATUSES } from "./constants";
+import StatsBar from "./components/StatsBar";
+import ToolBar from "./components/ToolBar";
+import KanbanBoard from "./components/KanbanBoard";
 
-const initialJobs = [
-  { id: 1, company: "Shopify", role: "Frontend Dev", status: "applied", location: "Toronto, ON", dateApplied:"2026-11-25", jobLink: "https://www.shopify.com/careers" },
-  { id: 2, company: "RBC", role: "Full Stack Dev", status: "interview", location: "Toronto, ON", dateApplied:"2026-11-30", jobLink: "https://jobs.rbc.com/ca/en" },
-  { id: 3, company: "Wealthsimple", role: "React Dev", status: "rejected", location: "Vancouver, BC", dateApplied:"2026-11-11", jobLink: "https://www.wealthsimple.com/en-ca/careers" },
-  { id: 4, company: "Amazon", role: "SWE", status: "applied", location: "Toronto, ON", dateApplied:"2026-11-20", jobLink: "https://hiring.amazon.ca/" },
-  { id: 5, company: "Deloitte", role: "Web Developer", status: "interview", location: "Vancouver, BC", dateApplied:"2026-11-21", jobLink: "https://careers.deloitte.ca/" },
-  { id: 6, company: "Google", role: "Data Scientist", status: "offer", location: "Toronto, ON", dateApplied:"2026-11-23", jobLink: "https://www.google.com/about/careers/applications/jobs/results" },
-];
 
 function App() {
   const [jobs, setJobs] = useState(() => {
@@ -23,12 +19,13 @@ function App() {
     return hidden ? JSON.parse(hidden) : false;
   });
 
-  // const [sortedOrder, setSortedOrder] = useState("newest");
   
   const [sortedOrder, setSortedOrder] = useState(() => {
-    const sorted = localStorage.getItem("hiretrail-sorted");
+    const sorted = localStorage.getItem("hiretrail-sort");
     return sorted ? JSON.parse(sorted) : "newest";
   });
+
+
 
   useEffect(() => {
     localStorage.setItem("hiretrail-jobs", JSON.stringify(jobs));
@@ -43,16 +40,14 @@ function App() {
   }, [sortedOrder]);
 
   
-  const visibleJobs = hideRejected ? jobs.filter((job) => job.status !== "rejected") : jobs;
 
-  const sortedJobs = [...visibleJobs].sort((a,b) => 
+  const sortedJobs = [...jobs].sort((a,b) => 
     sortedOrder === "newest" 
       ? (b.dateApplied || "").localeCompare(a.dateApplied || "")
       : (a.dateApplied || "").localeCompare(b.dateApplied || "") 
   );
 
-
-  const statuses = ["applied", "interview", "offer", "rejected"];
+  const columns = hideRejected ? STATUSES.filter((status) => status.key !== "rejected") : STATUSES;
 
  
 
@@ -62,60 +57,47 @@ function App() {
   };
 
   const addJob = (formData) => {
-    const newJob = {...formData, id: Date.now()};
-    setJobs([newJob, ...jobs]);
+    setJobs([{...formData, id: Date.now()}, ...jobs]);
   };
 
   // changing status
   const updateStatus = (id, newStatus) => {
-    setJobs(
-      jobs.map((job) => 
-        job.id === id ? {...job, status: newStatus} : job
-      )
-    );
+    setJobs(jobs.map((job) => (job.id === id ? {...job, status: newStatus} : job)));
   };
 
 
 
   return (
-    <div>
-      <h1>HireTrail 🚀</h1>
-      <p>Track every application. Land the job.</p>
-      <p>You have <strong>{jobs.length}</strong> applications.</p>
+    <div className="app">
+      <header className="app-header">
+        <h1>HireTrail 🚀</h1>
+        <p>Track every application. Land the job.</p>
+      </header>
 
-      <div className="stats">
-        {statuses.map((status) => (
-          <span key={status} className={`badge ${status}`}>
-            {status} : {jobs.filter((job) => job.status === status).length}
-          </span>
-        ))}
-      </div>
+      <StatsBar jobs={jobs}/>
 
-      <AddJobForm onAdd={addJob} />
+      <div className="layout">
+        <aside>
+          <AddJobForm onAdd={addJob}/>
+        </aside>
 
-      <label>
-        <input type="checkbox" checked={hideRejected} onChange={(e) => setHideRejected(e.target.checked)} 
-        />
-        Hide Rejected
-        
-        <select value={sortedOrder} onChange={(e) => setSortedOrder(e.target.value)}>
-        <option value="newest">Newest First</option>
-        <option value="oldest">Oldest First</option>
-      </select>
-      </label>
-      
-
-
-
-      {
-        sortedJobs.map((job) => (
-          <JobCard
-            key={job.id}
-            job = {job}
-            onDelete = {deleteJob}
-            onStatusChange = {updateStatus}
+        <main>
+          <ToolBar
+            hideRejected={hideRejected}
+            setHideRejected={setHideRejected}
+            sortedOrder={sortedOrder}
+            setSortedOrder={setSortedOrder}
           />
-        ))}
+
+          <KanbanBoard
+            columns={columns}
+            jobs={sortedJobs}
+            onDelete={deleteJob}
+            onStatusChange={updateStatus}
+          />
+        </main>
+
+      </div>
       
     </div>
   );

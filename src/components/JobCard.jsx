@@ -1,22 +1,24 @@
+import { STATUSES } from "../constants";
+
 function JobCard({job, onDelete, onStatusChange}){
 
     return (
         <div className="job-card">
-            <h2>{job.company}</h2>
-            <p>{job.role}</p>
-            <p> 📍 {job.location}</p>
-            <p>Applied on: {job.dateApplied}</p>
+            <h3>{job.company}</h3>
+            <p className="role">{job.role}</p>
+            {job.location && <p className="meta"> 📍 {job.location}</p>}
+            {job.dateApplied && <p className="meta">📅 {job.dateApplied}</p>}
             {job.jobLink && (
                 <a href={job.jobLink} target="_blank" rel="noopener noreferrer" className="job-link">View Posting ↗️</a>
             )}
-            <span className={`badge ${job.status}`}>{job.status}</span>
 
             <div className="card-actions">
                 <select value={job.status} onChange={(e) => onStatusChange(job.id, e.target.value)}>
-                    <option value="applied">Applied</option>
-                    <option value="rejected">Rejected</option>
-                    <option value="interview">Interview</option>
-                    <option value="offer">Offer</option>
+                    {STATUSES.map((status) => (
+                        <option key={status.key} value={status.key}>
+                            {status.label}
+                        </option>
+                    ))}
                 </select>
 
             <button onClick={() => onDelete(job.id)}>Delete</button>
@@ -27,4 +29,4 @@ function JobCard({job, onDelete, onStatusChange}){
     );
 }
 
-export default JobCard
+export default JobCard;
