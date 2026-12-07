@@ -1,6 +1,7 @@
 from datetime import date
 from fastapi import FastAPI, HTTPException
-from app.schemas import Job, JobCreate, JobUpdate, Status
+from app.schemas import Job, JobCreate, JobUpdate, Status, Stats
+from typing import get_args, Literal
 
 app =  FastAPI(title="HireTrail API", version="0.1.0")
 
@@ -11,12 +12,38 @@ next_id = 1
 def health_check():
     return {"message" : "HireTrail API is running 🚀"}
 
-@app.get("/jobs", response_model = list[Job])
-def list_jobs(status: Status | None = None):
+@app.get("/stats", response_model=Stats)
+def get_stats():
+    jobs = list(jobs_db.values())
+
+    # Start every status at 0, so empty statuses still show up
+    by_status = {status: 0 for status in get_args(Status)}
+    for job in jobs:
+        by_status[job.status] += 1
+
+    total = len(jobs)
+    responded = by_status["interview"] + by_status["offer"]
+    response_rate = round(responded / total * 100) if total else 0
+
+    return Stats(total=total, by_status=by_status, response_rate=response_rate)
+
+@app.get("/jobs", response_model=list[Job])
+def list_jobs(
+    status: Status | None = None,
+    sort: Literal["newest", "oldest"] = "newest",
+):
     jobs = list(jobs_db.values())
     if status:
         jobs = [job for job in jobs if job.status == status]
-    return jobs
+
+    # Split jobs WITH and WITHOUT a date
+    dated = [job for job in jobs if job.date_applied]
+    undated = [job for job in jobs if not job.date_applied]
+
+    dated.sort(key=lambda job: job.date_applied, reverse=(sort == "newest"))
+
+    # Jobs without a date always go last
+    return dated + undated
 
 @app.get("/jobs/{job_id}", response_model = Job)
 def get_job(job_id: int):

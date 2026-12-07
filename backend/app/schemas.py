@@ -38,3 +38,8 @@ class JobUpdate(CamelModel):
 class Job(JobBase):
     id: int
     last_updated: date | None = None
+
+class Stats(CamelModel):
+    total: int
+    by_status: dict[str, int]
+    response_rate: int
