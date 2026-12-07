@@ -1,5 +1,6 @@
 import { STATUSES } from "../constants";
 import { useDraggable } from "@dnd-kit/core";
+import { Link } from "react-router";
 
 function JobCard({job, onDelete, onStatusChange}){
 
@@ -20,7 +21,7 @@ function JobCard({job, onDelete, onStatusChange}){
             className={`job-card ${isDragging ? "dragging" : ""}`}
         >
 
-            <h3>{job.company}</h3>
+            <h3><Link to={`/jobs/${job.id}`} className="card-title">{job.company}</Link></h3>
             <p className="role">{job.role}</p>
             {job.location && <p className="meta"> 📍 {job.location}</p>}
             {job.dateApplied && <p className="meta">📅 {job.dateApplied}</p>}
