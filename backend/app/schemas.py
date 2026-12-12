@@ -7,7 +7,7 @@ from pydantic.alias_generators import to_camel
 Status = Literal["wishlist", "applied", "interview", "offer", "rejected"]
 
 class CamelModel(BaseModel):
-    model_config = ConfigDict(alias_generator=to_camel, populate_by_name=True)
+    model_config = ConfigDict(alias_generator=to_camel, populate_by_name=True, from_attributes=True,)
 
 class JobBase(CamelModel):
     company: str = Field(min_length = 1, max_length = 100)
