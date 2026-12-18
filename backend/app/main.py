@@ -3,12 +3,14 @@ from datetime import date
 from typing import Literal, get_args
 
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.database import Base, engine, get_db
 from app.models import JobModel
 from app.schemas import Job, JobCreate, JobUpdate, Stats, Status
+from app.config import settings
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -16,6 +18,8 @@ async def lifespan(app: FastAPI):
     yield
 
 app =  FastAPI(title="HireTrail API", version="0.2.0", lifespan=lifespan)
+
+app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_methods=["*"], allow_headers=["*"],)
 
 def get_job_or_404(job_id: int, db: Session) -> JobModel:
     job = db.get(JobModel, job_id)

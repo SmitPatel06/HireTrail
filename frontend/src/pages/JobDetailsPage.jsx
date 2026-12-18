@@ -1,4 +1,5 @@
 import { useParams, useNavigate, Link } from "react-router";
+import { useState,useEffect } from "react";
 import { STATUSES } from "../constants";
 
 function JobDetailsPage({jobs, onDelete, onUpdate}){
@@ -6,6 +7,12 @@ function JobDetailsPage({jobs, onDelete, onUpdate}){
     const navigate = useNavigate();
 
     const job = jobs.find((j) => String(j.id) === id);
+
+    const [notes, setNotes] = useState(job?.notes || "");
+
+    useEffect(() => {
+        setNotes(job?.notes || "");
+    }, [job?.id]);
 
     if(!job){
         return(
@@ -56,8 +63,14 @@ function JobDetailsPage({jobs, onDelete, onUpdate}){
             <label className="field">
                     Notes
 
-                    <textarea rows={6} placeholder="Recruiter Name, Interview Questions, Salary Range..." value={job.notes || ""} 
-                        onChange={(e) => onUpdate(job.id, {notes: e.target.value})} />
+                    <textarea rows={6} placeholder="Recruiter Name, Interview Questions, Salary Range..." value={notes} 
+                        onChange={(e) => setNotes(e.target.value)}
+                        onBlur={() => {
+                            if(notes !== (job.notes || "")){
+                                onUpdate(job.id, { notes });
+                            }
+                        }}
+                        />
             </label>
 
             <button className="danger" onClick={handleDelete}>Delete Application</button>

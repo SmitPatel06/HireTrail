@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+
 const emptyForm = {
     company: "",
     role: "",
@@ -10,6 +11,7 @@ const emptyForm = {
 };
 
 function AddJobForm({onAdd}){
+    const [submitting, setSubmitting] = useState(false);
     const [formData, setFormData] = useState(emptyForm);
 
     const handleChange = (e) => {
@@ -17,7 +19,7 @@ function AddJobForm({onAdd}){
         setFormData({...formData, [name]: value});
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
         if (!formData.company || !formData.role){
@@ -25,8 +27,19 @@ function AddJobForm({onAdd}){
             return;
         }
 
-        onAdd(formData);
-        setFormData(emptyForm);
+        setSubmitting(true);
+        try{
+            await onAdd(formData);
+            setFormData(emptyForm);
+        }
+
+        catch (err) {
+            alert(`Could not add the job: ${err.message}`);
+        }
+
+        finally{
+            setSubmitting(false);
+        }
     };
 
 
@@ -48,7 +61,7 @@ function AddJobForm({onAdd}){
             </select>
 
 
-            <button type="submit">Add Job</button>
+            <button type="submit" disabled={submitting}> {submitting ? "Adding..." : "Add Job"} </button>
 
         </form>  
     );
