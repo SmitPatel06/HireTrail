@@ -1,13 +1,26 @@
 from datetime import date
 from typing import Literal
 
-from pydantic import BaseModel, Field, ConfigDict, field_validator
+from pydantic import BaseModel, Field, ConfigDict, field_validator, EmailStr
 from pydantic.alias_generators import to_camel
 
 Status = Literal["wishlist", "applied", "interview", "offer", "rejected"]
 
 class CamelModel(BaseModel):
     model_config = ConfigDict(alias_generator=to_camel, populate_by_name=True, from_attributes=True,)
+
+
+class UserCreate(BaseModel):
+    email: EmailStr
+    password: str = Field(min_length=8, max_length=128)
+
+class UserOut(CamelModel):
+    id: int
+    email: str
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
 
 class JobBase(CamelModel):
     company: str = Field(min_length = 1, max_length = 100)
