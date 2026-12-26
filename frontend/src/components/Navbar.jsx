@@ -19,6 +19,7 @@ function Navbar(){
                 <div className="nav-links"> 
                     <NavLink to="/" end>Dashboard</NavLink>
                     <NavLink to="/board">Board</NavLink>
+                    <NavLink to="/profile">Profile</NavLink>
                     <span className="nav-user">{user.email}</span>
                     <button className="nav-logout" onClick={handleLogout}>Log Out</button>
                 </div>

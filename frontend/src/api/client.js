@@ -17,7 +17,7 @@ export async function request(path, options = {}){
         headers.Authorization = `Bearer ${token}`;
     }
 
-    const res = await fetch(`${API_URL}${path}`, {...options, headers});
+    const res = await fetch(`${API_URL}${path}`, {...options, headers, signal: AbortSignal.timeout(90000),});
 
     if (res.status === 401) { 
         clearToken();

@@ -1,8 +1,9 @@
-import { useParams, useNavigate, Link } from "react-router";
+import { useParams, useNavigate, Link, useAsyncError } from "react-router";
 import { useState,useEffect } from "react";
 import { STATUSES } from "../constants";
+import MatchResult from "../components/MatchResult";
 
-function JobDetailsPage({jobs, onDelete, onUpdate}){
+function JobDetailsPage({jobs, onDelete, onUpdate, onAnalyze}){
     const {id} = useParams();
     const navigate = useNavigate();
 
@@ -12,6 +13,15 @@ function JobDetailsPage({jobs, onDelete, onUpdate}){
 
     useEffect(() => {
         setNotes(job?.notes || "");
+    }, [job?.id]);
+
+    const [description, setDescription] = useState(job?.jobDescription || "");
+    const [analyzing, setAnalyzing] = useState(false);
+    const [analyzeError, setAnalyzeError] = useState(null);
+
+    useEffect(() => {
+        setDescription(job?.jobDescription || "");
+        setAnalyzeError(null);
     }, [job?.id]);
 
     if(!job){
@@ -26,6 +36,27 @@ function JobDetailsPage({jobs, onDelete, onUpdate}){
     const handleDelete = () => {
         onDelete(job.id);
         navigate("/board");
+    };
+
+    const handleAnalyze = async () => {
+        setAnalyzeError(null);
+        setAnalyzing(true);
+
+        try{
+            if(description !== (jon.jobDescription || "")){
+                await onUpdate(job.id, {jobDescription: description});
+            }
+
+            await onAnalyze(job.id);
+        }
+
+        catch (err) {
+            setAnalyzeError(err.message);
+        }
+
+        finally{
+            setAnalyzing(false);
+        }
     };
 
     return(
@@ -72,6 +103,26 @@ function JobDetailsPage({jobs, onDelete, onUpdate}){
                         }}
                         />
             </label>
+
+            <div className="ai-section">
+                <h3>🤖 AI match analysis</h3>
+
+                <label className="field">Job Description
+                    <textarea rows={8} placeholder="Paste the full job posting here..." 
+                              value={description} onChange={(e) => setDescription(e.target.value)} onBlur={() => {
+                                if(description !== (job.jobDescription || "")){
+                                    onUpdate(job.id, {jobDescription: description});
+                                }}}/>
+                </label>
+
+                <button className="btn-primary" onClick={handleAnalyze} disabled={analyzing || !description.trim()}>
+                    {analyzing ? "Analyzing... (this can take a few seconds)" : job.matchAnalysis ? "Re-analyze ✨" : "Analyze match ✨"}
+                </button>
+
+                {analyzeError && <div className="auth-error ai-error">{analyzeError}</div>}
+
+                {job.matchAnalysis && !analyzing && (<MatchResult score={job.matchScore} analysis={job.matchAnalysis} />)}
+            </div>
 
             <button className="danger" onClick={handleDelete}>Delete Application</button>
         </div>

@@ -1,6 +1,7 @@
 import { STATUSES } from "../constants";
 import { useDraggable } from "@dnd-kit/core";
 import { Link } from "react-router";
+import { STATUSES, scoreLevel } from "../constants";
 
 function JobCard({job, onDelete, onStatusChange}){
 
@@ -23,6 +24,7 @@ function JobCard({job, onDelete, onStatusChange}){
 
             <h3><Link to={`/jobs/${job.id}`} className="card-title">{job.company}</Link></h3>
             <p className="role">{job.role}</p>
+            {job.matchScore != null && (<span className={`match-badge ${scoreLevel(job.matchScore)}`}>🎯 {job.matchScore}% match</span>)}
             {job.location && <p className="meta"> 📍 {job.location}</p>}
             {job.dateApplied && <p className="meta">📅 {job.dateApplied}</p>}
             {job.jobLink && (

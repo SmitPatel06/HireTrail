@@ -6,6 +6,8 @@ import BoardPage from "./pages/BoardPage";
 import JobDetailsPage from "./pages/JobDetailsPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { useSlow } from "./hooks/useSlow";
+import ProfilePage from "./pages/ProfilePage";
+
 
 function JobsApp(){
     const [jobs, setjobs] = useState([]);
@@ -63,6 +65,11 @@ function JobsApp(){
         }
     };
 
+    const analyzeJob = async (id) => {
+        const updated = await api.analyzeJob(id);
+        setjobs((prev) => prev.map((job) => (job.id === id ? updated : job)));
+    };
+
     const deleteJob = async (id) => {
         const previous = jobs;
 
@@ -103,6 +110,8 @@ function JobsApp(){
                 <Route path="board" element={<BoardPage jobs={jobs} onAdd={addJob} onDelete={deleteJob} onUpdate={updateJob} />} />
                 <Route path="jobs/:id" element={<JobDetailsPage jobs={jobs} onDelete={deleteJob} onUpdate={updateJob} />} />
                 <Route path="*" element={<NotFoundPage />} />
+                <Route path="profile" element={<ProfilePage />} />
+                <Route path="jobs/:id" element={<JobDetailsPage jobs={jobs} onDelete={deleteJob} onUpdate={updateJob} onAnalyze={analyzeJob} />}></Route>
             </Routes>
 
         </>

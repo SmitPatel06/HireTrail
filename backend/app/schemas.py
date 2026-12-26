@@ -30,6 +30,7 @@ class JobBase(CamelModel):
     date_applied: date | None = None
     job_link: str | None = None
     notes: str | None = None
+    job_description: str | None = Field(default=None, max_length=20000)
 
     @field_validator("location", "date_applied", "job_link", "notes", mode = "before")
     @classmethod
@@ -47,12 +48,29 @@ class JobUpdate(CamelModel):
     date_applied: date | None = None
     job_link: str | None = None
     notes: str | None = None
+    job_description: str | None = Field(default=None, max_length=20000)
+
+class MatchAnalysis(CamelModel):
+    score: int = Field(ge=0, le=100)
+    summary: str
+    matched_skills: list[str]
+    missing_skills: list[str]
+    suggestions: list[str]
+
 
 class Job(JobBase):
     id: int
     last_updated: date | None = None
+    match_score: int | None = None
+    match_analysis: MatchAnalysis | None = None
 
 class Stats(CamelModel):
     total: int
     by_status: dict[str, int]
     response_rate: int
+
+class ResumeIn(CamelModel):
+    resume_text: str = Field(max_length=20000)
+
+class ResumeOut(CamelModel):
+    resume_text: str | None = None
