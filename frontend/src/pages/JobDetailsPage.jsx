@@ -43,7 +43,7 @@ function JobDetailsPage({jobs, onDelete, onUpdate, onAnalyze}){
         setAnalyzing(true);
 
         try{
-            if(description !== (jon.jobDescription || "")){
+            if(description !== (job.jobDescription || "")){
                 await onUpdate(job.id, {jobDescription: description});
             }
 
