@@ -1,7 +1,6 @@
-import { STATUSES } from "../constants";
+import { STATUSES, scoreLevel } from "../constants";
 import { useDraggable } from "@dnd-kit/core";
 import { Link } from "react-router";
-import { STATUSES, scoreLevel } from "../constants";
 
 function JobCard({job, onDelete, onStatusChange}){
 
