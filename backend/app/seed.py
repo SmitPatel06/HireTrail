@@ -5,7 +5,7 @@ from app.models import JobModel, UserModel
 from app.security import hash_password
 
 DEMO_EMAIL = "demo@hiretrail.app"
-DEMO_PASSWORD = "demo123"
+DEMO_PASSWORD = "demo1234"
 
 def days_ago(n: int) -> date:
     return date.today() - timedelta(days=n)
@@ -45,10 +45,16 @@ def seed() -> None:
         if user is None:
             user = UserModel(email=DEMO_EMAIL, hashed_password=hash_password(DEMO_PASSWORD))
             db.add(user)
-            db.commit()
-            db.refresh(user)
             print(f"Created demo user {DEMO_EMAIL}")
 
+        else:
+            user.hashed_password = hash_password(DEMO_PASSWORD)
+            print(f"Reset password for {DEMO_EMAIL}")
+
+        
+        db.commit()
+        db.refresh(user)
+        
         db.execute(delete(JobModel).where(JobModel.user_id == user.id))
         db.add_all([JobModel(**job, user_id=user.id) for job in DEMO_JOBS])
         db.commit()
