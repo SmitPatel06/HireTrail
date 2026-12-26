@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, Navigate, useLocation } from "react-router";
 import { useAuth } from "../context/AuthContext";
+import { useSlow } from "../hooks/useSlow";
 
 function AuthPage({mode}){
     const isLogin = mode === "login";
@@ -11,6 +12,26 @@ function AuthPage({mode}){
     const [password, setPassword] = useState("");
     const [error, setError] = useState(null);
     const [submitting, setSubmitting] = useState(false);
+
+    const slow = useSlow(submitting);
+
+    useEffect(() => {
+        fetch(`${import.meta.env.VITE_API_URL}/`).catch(() => {});
+    }, []);
+
+    const handleDemo = async () =>{
+        setError(null);
+        setSubmitting(true);
+
+        try{
+            await login("demo@hiretrail.app", "demo1234");
+        }
+
+        catch (err) {
+            setError(err.message);
+            setSubmitting(false);
+        }
+    };
 
     if(user){
         const from = location.state?.form?.pathname || "/";
@@ -62,6 +83,21 @@ function AuthPage({mode}){
                 <button type="submit" disabled={submitting}>
                     {submitting ? "Please wait..." : isLogin ? "Log In" : "Sign Up"}
                 </button>
+
+                {isLogin && (
+                    <>
+                        <div className="divider">
+                            <span>or</span>
+                        </div>
+                        <button type="button" className="demo-btn" onClick={handleDemo} disabled={submitting}>
+                            🫠 Try the demo (no sign-up needed)
+                        </button>
+                    </>
+                )}
+
+                {slow && (
+                    <p className="slow-note">Waking up the server, this can take up to a minute</p>
+                )}
 
                 <p className="auth-switch">
                     {isLogin ? "New Here? " : "Already have an account? "}

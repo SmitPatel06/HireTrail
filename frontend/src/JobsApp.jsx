@@ -5,11 +5,13 @@ import DashboardPage from "./pages/DashboardPage";
 import BoardPage from "./pages/BoardPage";
 import JobDetailsPage from "./pages/JobDetailsPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import { useSlow } from "./hooks/useSlow";
 
 function JobsApp(){
     const [jobs, setjobs] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const slow = useSlow(loading);
 
     useEffect(() => {
         let ignore = false;
@@ -80,7 +82,9 @@ function JobsApp(){
         return(
             <div className="loading">
                 <div className="spinner" />
-                <p>Loading your applications...</p>
+                <p>
+                    {slow ? "Waking up the server... This can take up to a minute" : "Loading your applications..."}
+                </p>
             </div>
         );
     }
