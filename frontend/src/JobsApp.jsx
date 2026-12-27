@@ -8,6 +8,7 @@ import NotFoundPage from "./pages/NotFoundPage";
 import { useSlow } from "./hooks/useSlow";
 import ProfilePage from "./pages/ProfilePage";
 import { motion } from "motion/react";
+import BoardSkeleton from "./components/BoardSkeleton";
 
 
 function JobsApp(){
@@ -88,13 +89,13 @@ function JobsApp(){
     };
 
     if(loading){
-        return(
-            <div className="loading">
-                <div className="spinner" />
-                <p>
-                    {slow ? "Waking up the server... This can take up to a minute" : "Loading your applications..."}
-                </p>
-            </div>
+        return (
+            <>
+                <BoardSkeleton />
+                {slow && (
+                    <p className="slow-note">☕ Waking up the server… this can take up to a minute on the free tier</p>
+                )}
+            </>
         );
     }
 
