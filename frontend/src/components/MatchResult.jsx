@@ -1,40 +1,59 @@
 import { scoreLevel } from "../constants";
+import { motion, scale } from "motion/react";
+import ScoreRing from "./ScoreRing";
 
 function MatchResult({score, analysis}){
     const level = scoreLevel(score);
 
+    const list = {hidden: {}, show: {transition: {staggerChildren: 0.05, delayChildren: 0.3}}};
+    const pop = {hidden: {opacity: 0, scale: 0.8}, show: {opacity: 1, scale: 1, transition: {type: "spring", stiffness: 400, damping: 22}},};
+
     return(
-        <div className="match-result">
-            <div className="match-header">
-                <div className={`match-score ${level}`}>{score}%</div>
-                <p className="match-summary">{analysis.summary}</p>
-            </div>
+        <motion.div className="match-result" initial={{opacity: 0, y: 12}} animate={{opacity: 1, y: 0}} transition={{duration: 0.3}}>
+            
+                <div className="match-header">
+                    <ScoreRing score={score} />
+                    <p className="match-summary">{analysis.summary}</p>
+                </div>
+        
 
-            <h4>✅ Skills you have</h4>
-            <div className="chips">
-                {analysis.matchedSkills.map((skill) => (
-                    <span key={skill} className="chip chip-match">{skill}</span>
-                ))}
-            </div>
+                <h4>✅ Skills you have</h4>
 
-            <h4>⚠️ Missing Skills</h4>
-            <div className="chips">
-                {analysis.missingSkills.length === 0 ? (
-                    <span className="empty-inline">None 🎉</span>
-                ) : (
-                    analysis.missingSkills.map((skill) => (
-                        <span key={skill} className="chip chip-missing">{skill}</span>
-                    ))
-                )}
-            </div>
+                <motion.div className="chips" variants={list} initial="hidden" animate="show" >
+                    {analysis.matchedSkills.map((skill) => (
+                        <motion.span key={skill} className="chip chip-match" variants={pop}>
+                            {skill}
+                        </motion.span>
+                    ))}
+                </motion.div>
 
-            <h4>💡 How to tailor your resume</h4>
-            <ul className="suggestions">
-                {analysis.suggestions.map((tip) => (
-                    <li key={tip}>{tip}</li>
-                ))}
-            </ul>
-        </div>
+                <h4>⚠️ Missing Skills</h4>
+                
+                <motion.div className="chips" variants={list} initial="hidden" animate="show">
+                    {analysis.missingSkills.length === 0 ? (
+                        <span className="empty-inline">None 🎉</span>
+                    ) : (
+                        analysis.missingSkills.map((skill) => (
+                            <motion.span key={skill} className="chip chip-match" variants={pop}>
+                                {skill}
+                            </motion.span>
+                        ))
+                    )}
+                </motion.div>
+
+
+                <h4>💡 How to tailor your resume</h4>
+                
+
+                <motion.ul className="suggestions" variants={list} initial="hidden" animate="show">
+                    {analysis.suggestions.map((tip) => (
+                        <motion.li key={tip} variants={pop}>
+                            {tip}
+                        </motion.li>
+                    ))}
+                </motion.ul>
+
+        </motion.div>
     );
 }
 
