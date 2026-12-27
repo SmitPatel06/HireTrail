@@ -108,7 +108,6 @@ function JobsApp(){
             <Routes>
                 <Route index element={<DashboardPage jobs={jobs} />} />
                 <Route path="board" element={<BoardPage jobs={jobs} onAdd={addJob} onDelete={deleteJob} onUpdate={updateJob} />} />
-                <Route path="jobs/:id" element={<JobDetailsPage jobs={jobs} onDelete={deleteJob} onUpdate={updateJob} />} />
                 <Route path="*" element={<NotFoundPage />} />
                 <Route path="profile" element={<ProfilePage />} />
                 <Route path="jobs/:id" element={<JobDetailsPage jobs={jobs} onDelete={deleteJob} onUpdate={updateJob} onAnalyze={analyzeJob} />}></Route>

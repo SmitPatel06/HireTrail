@@ -51,6 +51,7 @@ function JobDetailsPage({jobs, onDelete, onUpdate, onAnalyze}){
         }
 
         catch (err) {
+            console.error(err);
             setAnalyzeError(err.message);
         }
 

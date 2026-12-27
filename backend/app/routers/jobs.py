@@ -38,6 +38,12 @@ def analyze_job(job_id: int, db: Session = Depends(get_db), current_user: UserMo
     except AIError as e:
         raise HTTPException(status_code=502, detail=str(e))
 
+    job.match_score = analysis.score
+    job.match_analysis = analysis.model_dump()
+    db.commit()
+    db.refresh(job)
+    return job
+
 
 
 @router.get("/jobs", response_model=list[Job])

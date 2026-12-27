@@ -6,7 +6,7 @@ function MatchResult({score, analysis}){
     return(
         <div className="match-result">
             <div className="match-header">
-                <div className={`match-score ${level}`}>%</div>
+                <div className={`match-score ${level}`}>{score}%</div>
                 <p className="match-summary">{analysis.summary}</p>
             </div>
 

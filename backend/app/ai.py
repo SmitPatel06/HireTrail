@@ -1,4 +1,4 @@
-from openai import OpenAI, OpenAIError
+from openai import OpenAI, OpenAIError, APIStatusError, APITimeoutError
 from pydantic import ValidationError
 from app.config import settings
 from app.schemas import MatchAnalysis
@@ -25,7 +25,7 @@ def is_configured() -> bool:
     return bool(settings.llm_api_key and settings.llm_model)
 
 def analyze_match(resume: str, job_description: str) -> MatchAnalysis:
-    client = OpenAI(api_key=settings.llm_api_key, base_url=settings.llm_base_url, timeout=60)
+    client = OpenAI(api_key=settings.llm_api_key, base_url=settings.llm_base_url, timeout=40, max_retries=0,)
 
     user_message = (f"<resume>\n{resume}\n</resume>\n\n" f"<job_description>\n{job_description}\n</job_description>")
 
@@ -35,9 +35,16 @@ def analyze_match(resume: str, job_description: str) -> MatchAnalysis:
             messages=[{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": user_message},],
             response_format={"type": "json_object"},
             temperature=0.2,
+            reasoning_effort="low",
         )
+    except APITimeoutError as e:
+        raise AIError("The AI took too long to respond. Please try again.") from e
+    except APIStatusError as e:
+        if e.status_code in (429, 503):
+            raise AIError("The AI service is busy right now. Please try again in a minute.") from e
+        raise AIError(f"AI provider error (status {e.status_code}). Please try again later.") from e
     except OpenAIError as e:
-        raise AIError(f"AI provider error {e}") from e
+        raise AIError("Couldn't reach the AI service. Please try again.") from e
 
     content = (response.choices[0].message.content or "").strip()
     content = content.removeprefix("```json").removeprefix("```").removesuffix("```").strip()
