@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Route, Routes } from "react-router";
+import { Route, Routes, useLocation } from "react-router";
 import * as api from "./api/jobs";
 import DashboardPage from "./pages/DashboardPage";
 import BoardPage from "./pages/BoardPage";
@@ -7,6 +7,7 @@ import JobDetailsPage from "./pages/JobDetailsPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { useSlow } from "./hooks/useSlow";
 import ProfilePage from "./pages/ProfilePage";
+import { motion } from "motion/react";
 
 
 function JobsApp(){
@@ -14,6 +15,7 @@ function JobsApp(){
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const slow = useSlow(loading);
+    const location = useLocation();
 
     useEffect(() => {
         let ignore = false;
@@ -105,13 +107,15 @@ function JobsApp(){
                 </div>
             )}
 
-            <Routes>
-                <Route index element={<DashboardPage jobs={jobs} />} />
-                <Route path="board" element={<BoardPage jobs={jobs} onAdd={addJob} onDelete={deleteJob} onUpdate={updateJob} />} />
-                <Route path="*" element={<NotFoundPage />} />
-                <Route path="profile" element={<ProfilePage />} />
-                <Route path="jobs/:id" element={<JobDetailsPage jobs={jobs} onDelete={deleteJob} onUpdate={updateJob} onAnalyze={analyzeJob} />}></Route>
-            </Routes>
+            <motion.div key={location.pathname} initial={{opacity: 0, y: 12}} animate={{opacity: 1, y: 0}} transition={{duration: 0.3, ease: [0.22, 1, 0.36, 1]}}>
+                <Routes location={location}>
+                    <Route index element={<DashboardPage jobs={jobs} />} />
+                    <Route path="board" element={<BoardPage jobs={jobs} onAdd={addJob} onDelete={deleteJob} onUpdate={updateJob} />} />
+                    <Route path="*" element={<NotFoundPage />} />
+                    <Route path="profile" element={<ProfilePage />} />
+                    <Route path="jobs/:id" element={<JobDetailsPage jobs={jobs} onDelete={deleteJob} onUpdate={updateJob} onAnalyze={analyzeJob} />}></Route>
+                </Routes>
+            </motion.div>
 
         </>
     );

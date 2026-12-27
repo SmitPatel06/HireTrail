@@ -90,7 +90,7 @@ def update_job(job_id: int, payload: JobUpdate, db: Session = Depends(get_db), c
 
 
 
-@router.delete("jobs/{job_id}", status_code=204)
+@router.delete("/jobs/{job_id}", status_code=204)
 def delete_job(job_id: int, db: Session = Depends(get_db), current_user: UserModel = Depends(get_current_user),):
     job = get_job_or_404(job_id, db, current_user)
 

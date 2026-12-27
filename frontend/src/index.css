@@ -664,3 +664,73 @@ body {
 .match-badge.high   { background: #dcfce7; color: #15803d; }
 .match-badge.medium { background: #fef3c7; color: #b45309; }
 .match-badge.low    { background: #fee2e2; color: #b91c1c; }
+
+/* ===== Motion tokens ===== */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ===== Buttons: smooth + "press" feedback ===== */
+button,
+.btn,
+.btn-primary,
+.nav-links a {
+  transition: transform 0.15s var(--ease-out), background-color 0.2s, box-shadow 0.2s, color 0.2s;
+}
+button:active:not(:disabled),
+.btn:active,
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* ===== Job cards: hover lift ===== */
+.job-card {
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+.job-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+/* ⚠️ No transition while dragging, or the card lags behind the cursor */
+.job-card.dragging {
+  transition: none;
+}
+
+/* ===== Dashboard cards: hover lift ===== */
+.dash-card {
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+}
+.dash-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Inputs: soft focus glow ===== */
+input,
+select,
+textarea {
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* ===== Keyboard focus ring (accessibility) ===== */
+:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+/* ===== Respect "reduce motion" ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
