@@ -3,10 +3,15 @@ import StatsBar from "../components/StatsBar";
 import { motion } from "motion/react";
 import CountUp from "../components/CountUp";
 import { ArrowRight } from "lucide-react";
+import WeeklyChart from "../components/WeeklyChart";
+import FunnelChart from "../components/FunnelChart";
+import { applicaitonsPerWeek, pipelineFunnel } from "../utils/ChartData";
 
 function DashboardPage({jobs}){
     const interviews = jobs.filter((j) => j.status === "interview").length;
     const offers = jobs.filter((j) => j.status === "offer").length;
+    const weekly = applicaitonsPerWeek(jobs);
+    const funnel = pipelineFunnel(jobs);
 
     const responseRate = jobs.length ? Math.round(((interviews + offers) / jobs.length) * 100) : 0;
 
@@ -50,6 +55,16 @@ function DashboardPage({jobs}){
             <motion.div className="dash-card" variants={item}>
                 <span className="dash-number"><CountUp value={offers} /></span>
                 <span className="dash-label">Offers 🎉</span>
+            </motion.div>
+
+            <motion.div 
+                className="charts-grid" 
+                initial={{opacity: 0, y: 16}} 
+                animate={{opacity: 1, y: 0}}
+                transition={{duration: 0.4, delay: 0.25, ease: [0.22, 1, 0.36, 1]}}
+            >
+                <WeeklyChart data={weekly}/>
+                <FunnelChart data={funnel}/>
             </motion.div>
         </motion.div>
 

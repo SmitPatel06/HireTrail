@@ -983,3 +983,113 @@ button:active:not(:disabled),
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ===== Charts ===== */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+@media (max-width: 900px) {
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.chart-card {
+  margin: 0;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.3s, border-color 0.3s;
+}
+.chart-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 16px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+.chart-subtitle {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-3);
+}
+.chart-empty {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--text-3);
+  font-size: 14px;
+}
+.chart-tooltip {
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+}
+.chart-tooltip-label {
+  font-size: 12px;
+  color: var(--text-3);
+}
+.chart-tooltip-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Funnel */
+.funnel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.funnel-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.funnel-label {
+  color: var(--text-2);
+}
+.funnel-value {
+  font-weight: 700;
+  color: var(--text);
+}
+.funnel-percent {
+  font-weight: 400;
+  color: var(--text-3);
+}
+.funnel-track {
+  height: 10px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.funnel-bar {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999px;
+  transform-origin: left;
+}
+
+/* Visually hidden, but read by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
