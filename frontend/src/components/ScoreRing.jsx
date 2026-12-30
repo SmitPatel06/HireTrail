@@ -7,7 +7,7 @@ const STROKE = 8;
 const RADIUS = (SIZE - STROKE) / 2;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
-const COLORS = {high: "#16a34a", medium: "#d97706", low: "#dc2626"};
+
 
 function ScoreRing({score}){
     const level = scoreLevel(score);
@@ -16,13 +16,13 @@ function ScoreRing({score}){
     return(
         <div className="score-ring">
             <svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`}>
-                <circle cx={center} cy={center} r={RADIUS} fill="none" stroke="#e5e7eb" strokeWidth={STROKE} />
-                <motion.circle 
+                <circle className="ring-track" cx={center} cy={center} r={RADIUS} fill="none" strokeWidth={STROKE} />
+                <motion.circle
+                    className={`ring-progress ${level}`} 
                     cx={center}
                     cy={center}
                     r={RADIUS}
                     fill="none"
-                    stroke={COLORS[level]}
                     strokeWidth={STROKE}
                     strokeLinecap="round"
                     strokeDasharray={CIRCUMFERENCE}

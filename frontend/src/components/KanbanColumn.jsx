@@ -6,9 +6,12 @@ function KanbanColumn({status, jobs, onDelete, onStatusChange}){
     const {setNodeRef, isOver} = useDroppable({id: status.key});
     
     return(
-        <div ref={setNodeRef} className={`column ${isOver ? "column-over" : ""}`}>
+        <div ref={setNodeRef} data-status={status.key} className={`column ${isOver ? "column-over" : ""}`}>
             <div className="column-header">
-                <span>{status.emoji} {status.label}</span>
+                <span className="column-title">
+                    <span className="status-dot" />
+                    {status.label}
+                </span>
                 <span className="count">{jobs.length}</span>
             </div>
 

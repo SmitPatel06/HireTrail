@@ -2,6 +2,7 @@ import { STATUSES, scoreLevel } from "../constants";
 import { useDraggable } from "@dnd-kit/core";
 import { Link } from "react-router";
 import { motion } from "motion/react";
+import { CalendarDays, ExternalLink, MapPin, Trash2 } from "lucide-react";
 
 function JobCard({job, onDelete, onStatusChange}){
 
@@ -33,10 +34,10 @@ function JobCard({job, onDelete, onStatusChange}){
                     animate={{scale: 1, opacity: 1}}
                     transition={{type: "spring", stiffness: 500, damping: 18}}>🎯 {job.matchScore}% match</motion.span>)}
             
-            {job.location && <p className="meta"> 📍 {job.location}</p>}
-            {job.dateApplied && <p className="meta">📅 {job.dateApplied}</p>}
+            {job.location && <p className="meta"> <MapPin size={14} /> {job.location}</p>}
+            {job.dateApplied && <p className="meta"><CalendarDays size={14} /> {job.dateApplied}</p>}
             {job.jobLink && (
-                <a href={job.jobLink} target="_blank" rel="noopener noreferrer" className="job-link">View Posting ↗️</a>
+                <a href={job.jobLink} target="_blank" rel="noopener noreferrer" className="job-link">View Posting <ExternalLink size={13} /></a>
             )}
 
             <div className="card-actions">
@@ -48,7 +49,9 @@ function JobCard({job, onDelete, onStatusChange}){
                     ))}
                 </select>
 
-            <button onClick={() => onDelete(job.id)}>Delete</button>
+            <button className="icon-danger" onClick={() => onDelete(job.id)} aria-label={`Delete ${job.company}`} title="Delete">
+                <Trash2 size={16}/>
+            </button>
 
 
             </div>
