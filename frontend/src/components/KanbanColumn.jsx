@@ -13,7 +13,7 @@ function KanbanColumn({status, jobs, onDelete, onStatusChange}){
             </div>
 
             {jobs.length === 0 ? (
-                <p className="empty">No jobs here yet!</p>
+                <p className="empty">{status.empty || "Drop jobs here"}</p>
             ) : (
                 jobs.map((job, index) => (
                     <motion.div

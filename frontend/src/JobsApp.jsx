@@ -9,7 +9,17 @@ import { useSlow } from "./hooks/useSlow";
 import ProfilePage from "./pages/ProfilePage";
 import { motion } from "motion/react";
 import BoardSkeleton from "./components/BoardSkeleton";
+import confetti from "canvas-confetti";
+import { useToast } from "./context/ToastContext";
 
+function celebrate() {
+    confetti({
+        particleCount: 140,
+        spread: 90,
+        origin: {y: 0.6},
+        disableForReducedMotion: true,
+    });
+}
 
 function JobsApp(){
     const [jobs, setjobs] = useState([]);
@@ -17,6 +27,7 @@ function JobsApp(){
     const [error, setError] = useState(null);
     const slow = useSlow(loading);
     const location = useLocation();
+    const toast = useToast();
 
     useEffect(() => {
         let ignore = false;
@@ -50,12 +61,19 @@ function JobsApp(){
     const addJob = async (formData) => {
         const newJob = await api.createJob(formData);
         setjobs((prev) => [newJob, ...prev]);
+        toast(`Added ${newJob.company} ✅`);
     };
 
     const updateJob = async (id, updates) => {
         const previous = jobs;
+        const oldJob = jobs.find((job) => job.id === id);
 
         setjobs((prev) => prev.map((job) => (job.id === id ? {...job, ...updateJob} : job)));
+
+        if(updates.status === "offer" && oldJob?.status !== "offer"){
+            celebrate();
+            toast(`🎉 Offer from ${oldJob.company}! Congrats!`, {duration: 6000});
+        }
 
         try{
             const saved = await api.updateJob(id, updates);
@@ -64,28 +82,49 @@ function JobsApp(){
 
         catch (err) {
             setjobs(previous);
-            setError(`Couldn't update: ${err.message}`);
+            toast(`Couldn't update: ${err.message}`, {type: "error"});
         }
     };
 
     const analyzeJob = async (id) => {
         const updated = await api.analyzeJob(id);
         setjobs((prev) => prev.map((job) => (job.id === id ? updated : job)));
+        toast(`Match analysis ready: ${updated.matchScore}% 🎯`);
     };
 
-    const deleteJob = async (id) => {
-        const previous = jobs;
+    const deleteJob = (id) => {
+        const job = jobs.find((j) => j.id === id);
+        if(!job) return;
 
-        setjobs((prev) => prev.filter((job) => job.id !== id));
+        setjobs((prev) => prev.filter((j) => j.id !== id));
 
-        try{
-            await api.deleteJob(id);
-        }
+        let undone = false;
+        toast(`Deleted ${job.company}`,{
+            type: "info",
+            duration: 5000,
+            action: {
+                label: "Undo",
+                onClick: () => {
+                    undone = true; 
+                    setjobs((prev) => [job, ...prev]);
+                },
+            },
+        });
 
-        catch (err) {
-            setjobs(previous);
-            setError(`Couldn't delete: ${err.message}`);
-        }
+        setTimeout(async () => {
+            if(undone) return;
+            
+            try{
+                await api.deleteJob(id);
+            }
+
+            catch (err) {
+                setjobs((prev) => [job, ...prev]);
+                toast(`Couldn't delete: ${err.message}`, {type: "error"});
+            }
+
+        }, 5000);
+        
     };
 
     if(loading){

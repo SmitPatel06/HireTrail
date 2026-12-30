@@ -5,6 +5,7 @@ import { AuthProvider } from './context/AuthContext.jsx';
 import './index.css';
 import App from './App.jsx';
 import {MotionConfig} from "motion/react";
+import { ToastProvider } from './context/ToastContext.jsx';
 
 
 createRoot(document.getElementById('root')).render(
@@ -12,7 +13,9 @@ createRoot(document.getElementById('root')).render(
     <BrowserRouter>
      <AuthProvider>
         <MotionConfig reducedMotion="user">
-          <App />
+          <ToastProvider>
+            <App />
+          </ToastProvider>
         </MotionConfig>
       </AuthProvider>
     </BrowserRouter>
