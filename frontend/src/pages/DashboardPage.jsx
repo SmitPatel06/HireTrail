@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import StatsBar from "../components/StatsBar";
 import { motion } from "motion/react";
 import CountUp from "../components/CountUp";
+import { ArrowRight } from "lucide-react";
 
 function DashboardPage({jobs}){
     const interviews = jobs.filter((j) => j.status === "interview").length;
@@ -57,14 +58,14 @@ function DashboardPage({jobs}){
                 {recentJobs.map((job) => (
                     <li key={job.id}>
                         <Link to={`/jobs/${job.id}`}>
-                            <strong>{job.company}</strong> .{job.role}
+                            <strong>{job.company}</strong> . {job.role}
                         </Link>
                         <span className={`badge ${job.status}`}>{job.status}</span>
                     </li>
                 ))}
             </ul>
 
-            <Link to="/board" className="btn">Open Board ➡️</Link>
+            <Link to="/board" className="btn"> Open Board <ArrowRight size={16} /></Link>
         </div>
     );
 }
