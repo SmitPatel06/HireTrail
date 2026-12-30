@@ -1093,3 +1093,14 @@ button:active:not(:disabled),
   white-space: nowrap;
   border: 0;
 }
+
+.charts-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.location-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}

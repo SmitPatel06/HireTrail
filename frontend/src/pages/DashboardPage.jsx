@@ -5,13 +5,16 @@ import CountUp from "../components/CountUp";
 import { ArrowRight } from "lucide-react";
 import WeeklyChart from "../components/WeeklyChart";
 import FunnelChart from "../components/FunnelChart";
-import { applicaitonsPerWeek, pipelineFunnel } from "../utils/chartData";
+import { applicaitonsPerWeek, pipelineFunnel, topLocations } from "../utils/chartData";
+import TopLocations from "../components/TopLocations";
 
 function DashboardPage({jobs}){
     const interviews = jobs.filter((j) => j.status === "interview").length;
     const offers = jobs.filter((j) => j.status === "offer").length;
     const weekly = applicaitonsPerWeek(jobs);
     const funnel = pipelineFunnel(jobs);
+
+    const locations = topLocations(jobs);
 
     const responseRate = jobs.length ? Math.round(((interviews + offers) / jobs.length) * 100) : 0;
 
@@ -64,8 +67,13 @@ function DashboardPage({jobs}){
                 transition={{duration: 0.4, delay: 0.25, ease: [0.22, 1, 0.36, 1]}}
             >
                 <WeeklyChart data={weekly}/>
-                <FunnelChart data={funnel}/>
+                <div className="charts-side">
+                    <FunnelChart data={funnel}/>
+                    <TopLocations data={locations} />
+                </div>
+
             </motion.div>
+
         </motion.div>
 
             <h3>Recent applications</h3>

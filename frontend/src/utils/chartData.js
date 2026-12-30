@@ -48,3 +48,22 @@ export function pipelineFunnel(jobs){
         {label: "Offer", count: offers},
     ];
 }
+
+export function topLocations(jobs, limit = 3){
+    const counts = new Map();
+
+    for (const job of jobs){
+        const raw = job.location?.trim();
+
+        if(!raw) continue;
+
+        const key = raw.toLowerCase();
+        const entry = counts.get(key) || {label: raw, count: 0};
+        entry.count+=1;
+        counts.set(key, entry);
+    }
+
+    return [...counts.values()]
+        .sort((a, b) => b.count - a.count)
+        .slice(0, limit);
+}
