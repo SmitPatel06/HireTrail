@@ -5,7 +5,7 @@ import CountUp from "../components/CountUp";
 import { ArrowRight } from "lucide-react";
 import WeeklyChart from "../components/WeeklyChart";
 import FunnelChart from "../components/FunnelChart";
-import { applicaitonsPerWeek, pipelineFunnel } from "../utils/ChartData";
+import { applicaitonsPerWeek, pipelineFunnel } from "../utils/chartData";
 
 function DashboardPage({jobs}){
     const interviews = jobs.filter((j) => j.status === "interview").length;
